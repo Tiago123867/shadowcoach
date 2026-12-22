@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-PT"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shadowcoach</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#231417">
-<meta name="claude:search" content="App de treino de boxe, muay thai e MMA. Tem temporizador de rounds que canta combos em voz alta, biblioteca de combos, treinos prontos e análise de técnica por vídeo com esqueleto desenhado, sino de ringue e voz de treinador. Abre com quatro entradas grandes: Treinar, Câmara, Treinos e Combos. Fundo vermelho no round e azul no descanso, letras de cartaz de combate. Também: round timer, boxing coach, shadowboxing.">
+<title>Shadowcoach</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#c4122b">
+<meta name="claude:search" content="App de treino de boxe, muay thai e MMA. Tem temporizador de rounds que canta combos em voz alta, biblioteca de combos, treinos prontos e análise de técnica por vídeo com esqueleto desenhado, e temporizador em ecrã inteiro. Fundo vermelho no round e azul no descanso, letras de cartaz de combate. Também: round timer, boxing coach, shadowboxing.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#130c0d);--ink:light-dark(#1a1012,#f7eeee);--dim:light-dark(#66565a,#bfaeb1);--line:light-dark(#e3d9da,#3d2c2f);--pan:light-dark(#fff,#20161a);--red:#c4122b;--blue:#123a9c;--link:light-dark(#b30f26,#ff8a98)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1;margin:0}
 h2{font-size:38px}h3{font-size:25px}p{margin:6px 0}small{font-size:14px;color:var(--dim)}
 .w{max-width:960px;margin:auto;padding:0 max(16px,3vw)}
@@ -40,18 +40,7 @@ section>.w{padding-block:26px}
 body.pres{overflow:hidden}
 </style>
 <div id="msg" role="status" hidden><div class="w row"><span id="msgt" style="flex:1 1 200px"></span><button id="undo" hidden>Anular</button></div></div>
-<style>
-#topo{background:#231417;color:#fff}#topo button{background:none;border:0;color:#fff;font-size:18px;padding-inline:4px;min-height:52px}
-#s-inicio{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#s-inicio header{background:#231417;color:#fff}#s-inicio header .w{padding-block:22px 18px}#s-inicio h1{font-size:clamp(46px,14vw,84px)}#s-inicio header p{margin:4px 0 0}
-#menu{flex:1;display:grid;grid-auto-rows:1fr}#menu button{border:0;border-radius:0;display:block;text-align:left;color:#fff;min-height:112px;padding:16px max(16px,calc((100vw - 928px)/2));font-weight:400;font-size:17px;line-height:1.35}
-#menu b{display:block;font:800 clamp(40px,11.5vw,64px)/1 "Barlow Condensed",Impact,sans-serif;margin-bottom:4px}
-#menu>:nth-child(1){background:var(--red)}#menu>:nth-child(2){background:var(--blue)}#menu>:nth-child(3){background:#fff;color:#1a1012}#menu>:nth-child(4){background:#231417}
-@media(min-width:700px){#menu{grid-template-columns:1fr 1fr}#menu button{padding-inline:max(24px,3vw)}}
-</style>
-<div id="topo" hidden><div class="w"><button id="casa">&#8249; Início</button></div></div>
-<section id="s-inicio"><header><div class="w"><h1>Shadowcoach</h1><p id="hist">Boxe, muay thai e MMA</p></div><div class="cordas"></div></header>
-<div id="menu"><button data-s="treinar"><b>Treinar</b>Rounds com sino e combos em voz alta</button><button data-s="analise"><b>Câmara</b>O treinador vê-te e corrige a técnica</button><button data-s="treinos"><b>Treinos</b>9 planos prontos a usar</button><button data-s="combos"><b>Combos</b>31 combos, favoritos e os teus</button></div></section>
-<section id="s-treinar" hidden>
+<section id="s-treinar">
 <div id="ring" data-f="pronto"><div class="w in"><h1 id="fase">Treino livre</h1><div class="big" id="rel">3:00</div><div class="big" id="canto" aria-live="polite"></div><div id="info"></div>
 <div class="row"><button id="go">Começar</button><button id="pula">Saltar</button><button id="para">Terminar</button></div></div><div class="cordas"></div></div>
 <div class="w"><div class="g">
@@ -60,7 +49,7 @@ body.pres{overflow:hidden}
 <label>Ritmo<select id="cV"><option value="15">Calmo, a cada 15 s</option><option value="10">Médio, a cada 10 s</option><option value="6">Rápido, a cada 6 s</option></select></label>
 <label>Nível<select id="cN"><option value="1">Iniciante</option><option value="2">Intermédio</option><option value="3">Avançado</option></select></label></div>
 <p class="row"><label class="row" style="min-height:44px"><input type="checkbox" id="cS" checked>Dizer os combos em voz alta</label></p>
-<label style="display:block">Voz<span class="row" style="flex-wrap:nowrap"><select id="cZ"><option value="t">Treinador (gravada, sotaque do Brasil)</option><option value="d">Voz do telemóvel</option></select><button id="ouve">Ouvir</button></span></label></div></section>
+<small id="hist"></small></div></section>
 <style>
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .it{border-top:1px solid var(--line);padding:16px 0}.it .t{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
@@ -73,7 +62,7 @@ ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <div class="fil" id="fC"></div><button id="novo" style="margin-bottom:14px">Criar combo</button>
 <div id="criar" hidden><h3>O teu combo</h3><div class="seq" id="cseq"></div><div class="fil" id="pecas"></div><div class="row"><select id="cDis" aria-label="Modalidade" style="flex:1 1 140px"><option value="boxe">Boxe</option><option value="muay">Muay Thai</option><option value="mma">MMA</option></select><button id="cUn">Tirar o último</button><button class="hot" id="cOk">Guardar combo</button></div></div>
 <div id="lC"></div></div></section>
-<section id="s-treinos" hidden><div class="w"><h2>Treinos</h2><p>Escolhe um e o temporizador trata dos rounds, do sino e dos descansos.</p><div class="fil" id="fT"></div><div id="lT"></div>
+<section id="s-treinos" hidden><div class="w"><h2>Treinos</h2><p>Escolhe um e o temporizador trata dos rounds.</p><div class="fil" id="fT"></div><div id="lT"></div>
 <small>Se sentires dor aguda, tonturas ou aperto no peito, para. Aquece 5 minutos antes de bater com força.</small></div></section>
 <style>
 #pal{position:relative;background:#120a0c;border-radius:8px;overflow:hidden;margin:16px 0}#pal canvas{display:block;width:100%;max-height:62vh;object-fit:contain}
@@ -83,6 +72,8 @@ ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
 .tag{font-weight:600}.n2{color:light-dark(#0b6b3a,#6fdc9f)}.n1{color:light-dark(#8a5200,#ffc46b)}.n0{color:var(--link)}
 .cr canvas{grid-column:1/-1;max-width:320px;width:100%;border-radius:6px;margin-top:6px}
 .fbtn{position:relative;flex:1 1 180px}.fbtn input{position:absolute;opacity:0;width:1px;height:1px}
+nav{position:fixed;inset:auto 0 0;background:var(--pan);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5}
+nav button{border:0;border-top:4px solid transparent;border-radius:0;background:none;min-height:60px;padding:6px 2px}nav button[aria-current=page]{border-color:var(--red);color:var(--link)}
 </style>
 <section id="s-analise" hidden><div class="w"><h2>Análise de técnica</h2><p>A app segue o teu corpo e diz o que está bem e o que corrigir.</p><p id="soVideo" hidden><small>Dentro do Claude a câmara em direto está bloqueada. Aqui grava até 15 segundos a repetir o mesmo golpe.</small></p>
 <button class="hot" id="direto" hidden style="width:100%;min-height:64px;font-size:20px;margin:14px 0">Treinar com a câmara</button><h3 id="ouv" hidden style="margin-top:12px">Ou analisar um vídeo</h3><div class="g" style="margin-top:14px"><label>Modalidade<select id="aD"><option value="boxe">Boxe</option><option value="muay">Muay Thai</option><option value="mma">MMA</option></select></label><label>Técnica<select id="aT"></select></label>
@@ -104,11 +95,11 @@ ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
 #wiz{overflow:auto;background:var(--blue)}#wiz .w{min-height:100%;display:flex;flex-direction:column;padding-block:16px 24px;gap:16px;max-width:620px}
 #wiz h2{font-size:clamp(40px,11vw,60px)}#wiz .ops{display:grid;gap:12px}#wiz .ops button{min-height:78px;font-size:21px;flex-direction:column;border-width:2px;line-height:1.25}#wiz .ops small{color:#d5defa;font-weight:400}
 #wiz .ops button[aria-pressed=true]{background:#fff;color:#0f1f52;border-color:#fff}#wiz .ops button[aria-pressed=true] small{color:#34437a}
-#wiz .l{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}#wiz .l button{min-height:52px;font-size:17px;padding-inline:4px}#wiz .s{grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}#wiz #wc>div{min-width:0}#wp{width:100%;height:26vh;object-fit:contain;background:#0c1c4e;border-radius:6px;display:block}#wgo{position:sticky;bottom:12px}#lq.n{font-size:min(46vw,38vh);line-height:.9}#wgo{width:100%;min-height:68px;font-size:22px;margin-top:auto}#wiz p{margin:0 0 8px;font-weight:600}
+#wiz .l{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}#wiz .l button{min-height:56px;font-size:17px}#wgo{width:100%;min-height:68px;font-size:22px;margin-top:auto}#wiz p{margin:0 0 8px;font-weight:600}
 </style>
-<div id="wiz" hidden role="dialog" aria-labelledby="wt"><div class="w"><div class="row" style="justify-content:space-between"><button id="wv">Voltar</button><button id="wf">Fechar</button></div><h2 id="wt"></h2><div id="wpb" hidden><canvas id="wp" width="320" height="240"></canvas><p id="wpt" role="status" style="font-weight:400;margin-top:6px"></p></div><div id="wc" style="display:grid;gap:18px"></div><button class="hot" id="wgo" hidden>Começar</button></div></div>
+<div id="wiz" hidden role="dialog" aria-labelledby="wt"><div class="w"><div class="row" style="justify-content:space-between"><button id="wv">Voltar</button><button id="wf">Fechar</button></div><h2 id="wt"></h2><div id="wc" style="display:grid;gap:18px"></div><button class="hot" id="wgo" hidden>Ligar a câmara</button></div></div>
 <div id="live" hidden role="dialog" aria-label="Treino com a câmara"><canvas id="lc"></canvas><div id="lt0"><div class="row"><span id="ln"></span><span class="big" id="lr"></span><span id="lb"></span></div><div class="big" id="lq"></div></div><div id="lx"><div class="big" id="ld" aria-live="polite"></div><div class="row"><button id="lt">Trocar câmara</button><button id="lf" style="background:var(--red);border-color:var(--red)">Terminar</button></div></div></div>
-
+<nav aria-label="Secções"><button data-s="treinar">Treinar</button><button data-s="combos">Combos</button><button data-s="treinos">Treinos</button><button data-s="analise">Análise</button></nav>
 <video id="vid" muted playsinline preload="auto" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
 <script src="analise.js"></script>
 <script>
@@ -140,7 +131,7 @@ const TR=[{id:'t1',d:'boxe',n:1,nome:'Fundamentos de boxe',t:120,p:60,r:[['Jogo 
 {id:'t8',d:'fisico',n:2,nome:'Condição física sem material',t:40,p:20,r:['Burpees','Flexões','Agachamento com salto','Prancha','Joelhos ao peito','Flexões com rotação','Lunges alternados','Socos rápidos','Burpees','Flexões','Agachamento com salto','Prancha'].map(x=>[x,'Mantém a técnica até ao fim dos 40 segundos.'])},
 {id:'t9',d:'fisico',n:2,nome:'Força com elásticos',t:45,p:30,r:[['Remo com elástico','Puxa com os cotovelos e junta as omoplatas.'],['Socos com elástico','Elástico atrás das costas. Metade do tempo cada braço.'],['Agachamento com elástico','Desce em 2 segundos e sobe rápido.'],['Rotação do tronco','Roda a anca como num gancho. Troca de lado a meio.'],['Face pull','Elástico à altura da cara. Protege os ombros.'],['Remo com elástico','Segunda volta.'],['Socos com elástico','Segunda volta.'],['Agachamento com elástico','Segunda volta.'],['Rotação do tronco','Segunda volta.'],['Face pull','Segunda volta.']]}];
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-let local=false;const guardaLocal=()=>{if(local)try{localStorage.setItem('docs',JSON.stringify([...docs]))}catch(e){dizer('Não foi possível guardar neste dispositivo.')}};let docs=new Map,col=null,ultimo=null,tab='inicio',fc='boxe',ft='todos',novo=[];
+let local=false;const guardaLocal=()=>{if(local)try{localStorage.setItem('docs',JSON.stringify([...docs]))}catch(e){dizer('Não foi possível guardar neste dispositivo.')}};let docs=new Map,col=null,ultimo=null,tab='treinar',fc='boxe',ft='todos',novo=[];
 const fav=()=>docs.get('favoritos')?.ids||[],meus=()=>[...docs.values()].filter(x=>x.tipo==='combo'),todos=()=>[...meus(),...CB];
 function dizer(t,un){$('msg').hidden=!t;$('msgt').textContent=t||'';$('undo').hidden=!un;ultimo=un||null}
 $('undo').onclick=()=>{const u=ultimo;dizer('');u?.()};
@@ -151,46 +142,25 @@ async function apagar(id){const d=docs.get(id);docs.delete(id);pinta();guardaLoc
 for(const[i,a,v]of[['cR',[1,2,3,4,5,6,8,10,12],3],['cT',[60,90,120,180,300],180],['cD',[15,30,45,60,90],60]])$(i).innerHTML=a.map(x=>`<option value="${x}" ${x===v?'selected':''}>${i==='cR'?x:fmt(x)}</option>`).join('');
 let plano=null,st=null,tick=null,ac=null,lock=null;
 const cfg=()=>plano?{n:plano.r.length,t:plano.t,p:plano.p}:{n:+$('cR').value,t:+$('cT').value,p:+$('cD').value};
-const VOZ={"Bloqueio com a perna":[0.1,1.12],"Clinch":[1.37,0.489],"Cotovelada direita":[2.009,1.142],"Cotovelada esquerda":[3.301,1.097],"Direto":[4.548,0.591],"Direto no corpo":[5.29,0.952],"Entrada às pernas":[6.392,1.078],"Esquiva":[7.62,0.538],"Finta de entrada":[8.308,0.919],"Gancho direito":[9.377,0.881],"Gancho direito no corpo":[10.408,1.245],"Gancho esquerdo":[11.803,0.82],"Gancho esquerdo no corpo":[12.773,1.159],"Ground and pound":[14.082,0.995],"Jab":[15.227,0.487],"Joelhada direita":[15.864,1.054],"Joelhada esquerda":[17.068,0.962],"Overhand direito":[18.18,1.139],"Overhand esquerdo":[19.469,1.066],"Passo lateral":[20.685,0.793],"Pontapé alto direito":[21.628,1.282],"Pontapé alto esquerdo":[23.06,1.212],"Pontapé baixo direito":[24.422,1.394],"Pontapé baixo esquerdo":[25.965,1.236],"Pontapé médio direito":[27.352,1.345],"Pontapé médio esquerdo":[28.846,1.258],"Pêndulo":[30.255,0.531],"Sprawl":[30.936,0.542],"Teep direito":[31.628,0.856],"Teep esquerdo":[32.634,0.75],"Uppercut direito":[33.534,1.137],"Uppercut esquerdo":[34.822,1.051],"Sobe a outra mão":[36.022,1.036],"Estica mais o braço":[37.209,1.385],"Tranca o cotovelo":[38.744,1.1],"Volta mais depressa":[39.993,1.278],"Volta à cara":[41.421,0.855],"Acerta a base":[42.426,0.995],"Endireita o tronco":[43.572,1.248],"Abre mais a perna":[44.97,1.211],"Recolhe a perna":[46.331,1.019],"Mãos à cara":[47.5,0.817],"Bom":[48.468,0.479],"Boa":[49.097,0.473],"Isso mesmo":[49.72,0.803],"Muito bem":[50.672,0.731],"Bom combo":[51.553,0.745],"Excelente":[52.448,0.833],"Não vi os golpes":[53.431,0.964],"Prepara-te":[54.545,0.85],"Fica em guarda":[55.545,1.028],"Afasta-te, não vejo os pés":[56.723,1.585],"Põe-te em frente à câmara":[58.458,1.492],"Vamos a isso":[60.1,0.846],"Descansa":[61.096,0.768],"Último round":[62.014,0.931],"Força, não pares":[63.095,1.047],"Treino feito, bom trabalho":[64.292,1.531],"Dez segundos":[65.973,0.831],"Olá, sou o teu treinador. Vamos treinar":[66.954,2.391],"Round 1":[69.495,0.644],"Round 2":[70.289,0.83],"Round 3":[71.269,0.747],"Round 4":[72.165,0.778],"Round 5":[73.093,0.807],"Round 6":[74.05,0.812],"Round 7":[75.012,0.816],"Round 8":[75.978,0.824],"Round 9":[76.952,0.713],"Round 10":[77.815,0.664],"Round 11":[78.629,0.772],"Round 12":[79.552,0.849],"Agachamento com elástico":[80.551,1.491],"Agachamento com salto":[82.192,1.411],"Aquecimento leve":[83.752,1.128],"Base e movimento":[85.031,1.171],"Bloqueio e resposta":[86.352,1.266],"Burpees":[87.768,0.628],"Combos":[88.546,0.541],"Completo":[89.237,0.686],"Cortar o ringue":[90.073,0.971],"Cotovelos e joelhos":[91.194,1.34],"Defesa":[92.684,0.693],"Esquiva e entra":[93.527,1.055],"Face pull":[94.732,0.747],"Flexões":[95.628,0.734],"Flexões com rotação":[96.512,1.377],"Ganchos de perto":[98.04,1.137],"Golpes ao corpo":[99.326,0.999],"Guarda e passo":[100.475,1.061],"Holandês":[101.686,0.69],"Jab de pressão":[102.526,1.052],"Jab e direto":[103.729,1.04],"Joelhadas":[104.919,0.719],"Joelhos ao peito":[105.788,1.114],"Jogo de pés":[107.053,0.911],"Lunges alternados":[108.113,1.154],"Movimento de cabeça":[109.418,1.404],"Mudança de nível":[110.972,1.181],"Pontapé médio":[112.303,1.054],"Pontapés sem parar":[113.507,1.224],"Potência":[114.881,0.761],"Prancha":[115.792,0.624],"Remo com elástico":[116.566,1.111],"Rotação do tronco":[117.827,1.135],"Socos com elástico":[119.112,1.211],"Socos rápidos":[120.473,0.936],"Só jab":[121.558,0.712],"Teep":[122.42,0.475],"Trocação":[123.045,0.806],"Tudo junto":[124.002,0.825]};
-// Tudo passa por um compressor, para soar alto sem distorcer
-let saida=null,vBuf=null,vRaw=null,sBuf=null,aTocar=[];
-const vozBaixa=()=>vRaw??=fetch('voz.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>vRaw=null);
-function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext);const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=8;c.attack.value=.002;c.release.value=.12;saida=ac.createGain();saida.gain.value=1.9;const fim=ac.createGain();fim.gain.value=.65;saida.connect(c).connect(fim).connect(ac.destination);
-  // sino de ringue: pancada metálica com parciais desafinados que ficam a soar
-  const R=ac.sampleRate,b=ac.createBuffer(1,R*2.6,R),d=b.getChannelData(0),P=[[1,1,1.5],[1.004,.7,1.7],[1.506,.65,1],[2.03,.8,.8],[2.74,.6,.55],[3.76,.45,.35],[5.1,.35,.2],[6.7,.25,.1]];let m=0;
-  for(let i=0;i<d.length;i++){const t=i/R;let v=t<.012?(Math.random()*2-1)*(1-t/.012)*1.2:0;for(const[f,a,q]of P)v+=a*Math.sin(6.2832*690*f*t)*Math.exp(-t/q*2.2);d[i]=v;m=Math.max(m,Math.abs(v))}for(let i=0;i<d.length;i++)d[i]/=m;sBuf=b;
-  vozBaixa()?.then(a=>a&&ac.decodeAudioData(a.slice(0),b=>vBuf=b,()=>{}))}ac.resume()}catch(e){}}
-function toca(buf,q,g=1,de=0,dur){const s=ac.createBufferSource(),k=ac.createGain();s.buffer=buf;k.gain.value=g;s.connect(k).connect(saida);dur?s.start(q,de,dur):s.start(q);return s}
-function sino(n){if(ac&&sBuf)for(let i=0;i<n;i++)toca(sBuf,ac.currentTime+i*.34)}
-function som(f,d=.15,q=1){if(!ac)return;for(let i=0;i<q;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*(d+.1);o.frequency.value=f;o.type='square';g.gain.setValueAtTime(.75,t);g.gain.setValueAtTime(.75,t+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(saida);o.start(t);o.stop(t+d)}}
-const palmas=()=>som(1500,.06,4); // aviso dos 10 segundos
-function cala(){for(const s of aTocar)try{s.stop()}catch(e){}aTocar=[];clearTimeout(fala.z);try{speechSynthesis.cancel()}catch(e){}}
-// devolve quantos segundos demora a dizer
-function fala(t,s){if(!s&&!$('cS').checked)return 0;const p=VOZ[t]?[t]:t.split(', ');
- if($('cZ').value==='t'&&vBuf&&ac&&p.every(x=>VOZ[x])){cala();let q=ac.currentTime+.03;const q0=q;for(const x of p){const[de,d]=VOZ[x];aTocar.push(toca(vBuf,q,1.25,de,d));q+=d+.06}return q-q0}
- if($('cZ').value==='t'&&!vBuf&&vRaw&&!fala.r){fala.r=1;setTimeout(()=>{fala(t,s);fala.r=0},700);return p.length}
- if(!window.speechSynthesis)return 0;try{const oc=speechSynthesis.speaking||speechSynthesis.pending;cala();const u=new SpeechSynthesisUtterance(t+'!');u.lang='pt-PT';u.rate=1.15;u.pitch=1.15;const vs=speechSynthesis.getVoices().filter(v=>/^pt[-_]PT/i.test(v.lang)),v=vs.find(v=>/natural|online|google|neural/i.test(v.name))||vs[0];if(v)u.voice=v;if(oc)fala.z=setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}return p.length*.85}
-const um=(...a)=>a[Math.random()*a.length|0],elogio=()=>um('Boa','Muito bem','Isso mesmo','Excelente','Bom');
-$('ouve').onclick=()=>{audio();const f=()=>fala('Olá, sou o teu treinador. Vamos treinar',1);if($('cZ').value==='t'&&!vBuf){let n=0;const z=setInterval(()=>{if(vBuf||++n>30){clearInterval(z);f()}},150)}else f()};
+function som(f,d=.15,q=1){if(!ac)return;for(let i=0;i<q;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*(d+.1);o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}}
+function fala(t,s){if(!s&&!$('cS').checked||!window.speechSynthesis)return;try{const oc=speechSynthesis.speaking||speechSynthesis.pending;if(oc)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';u.rate=1.1;const v=speechSynthesis.getVoices().find(v=>/^pt[-_]PT/i.test(v.lang));if(v)u.voice=v;clearTimeout(fala.z);if(oc)fala.z=setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}}
 function lista(){const m=plano&&DIS[plano.d]?plano.d:$('cM').value,n=plano?plano.n:+$('cN').value;if(!m)return[];const a=todos().filter(c=>m==='fav'?fav().includes(c.id):c.d===m&&(c.n||1)<=n);return a}
-function canta(){const r=plano?.r[st.r-1];if(plano&&!r[2])return;const l=lista();if(!l.length)return;let c;do c=l[Math.random()*l.length|0];while(l.length>1&&c.id===st.uc);st.uc=c.id;$('canto').textContent=c.g.join(', ');st.pc=Date.now()+fala(c.g.join(', '))*1e3+ +$('cV').value*1e3-2e3}
-function fase(f){const c=cfg();st.f=f;const d=f==='prep'?10:f==='work'?c.t:c.p;st.fim=Date.now()+d*1e3;st.u=0;st.pc=Date.now()+4e3;st.av=false;$('canto').textContent='';
+function canta(){const r=plano?.r[st.r-1];if(plano&&!r[2])return;const l=lista();if(!l.length)return;let c;do c=l[Math.random()*l.length|0];while(l.length>1&&c.id===st.uc);st.uc=c.id;$('canto').textContent=c.g.join(', ');fala(c.g.join(', '))}
+function fase(f){const c=cfg();st.f=f;const d=f==='prep'?10:f==='work'?c.t:c.p;st.fim=Date.now()+d*1e3;st.pc=Date.now()+4e3;st.av=false;$('canto').textContent='';
  const r=plano?.r[f==='desc'?st.r:st.r-1];$('info').textContent=r?(f==='work'?r[1]:`A seguir: ${r[0]}. ${r[1]}`):'';
- st.an=false;if(f==='work'){cala();sino(1)}if(f==='desc'){cala();sino(3);setTimeout(()=>st?.f==='desc'&&fala('Descansa'),1500)}if(f==='prep')fala('Prepara-te');mostra()}
+ if(f==='work'){som(880,.5,1);if(r)fala(r[0])}if(f==='desc')som(440,.5,2);mostra()}
 function mostra(){const c=cfg();$('ring').classList.toggle('cheio',!!st);document.body.classList.toggle('pres',!!st);if(!st){$('ring').dataset.f='pronto';$('fase').textContent=plano?plano.nome:'Treino livre';$('rel').textContent=fmt(c.t);$('info').textContent=`${c.n} rounds de ${fmt(c.t)}, descanso de ${fmt(c.p)}`;$('canto').textContent='';$('go').textContent='Começar';$('pula').hidden=true;$('para').hidden=!plano;$('para').textContent='Voltar ao treino livre';return}
  $('ring').dataset.f=st.f;const s=Math.max(0,Math.ceil(((st.pausa?st.resto:st.fim-Date.now()))/1e3));$('rel').textContent=st.f==='fim'?'Fim':fmt(s);
  $('fase').textContent=st.f==='prep'?'Prepara-te':st.f==='desc'?'Descanso':st.f==='fim'?'Treino feito':`Round ${st.r} de ${c.n}`+(plano?`: ${plano.r[st.r-1][0]}`:'');
  $('go').textContent=st.f==='fim'?'Repetir':st.pausa?'Continuar':'Pausa';$('pula').hidden=st.f==='fim';$('para').hidden=false;$('para').textContent=st.f==='fim'?'Fechar':'Terminar'}
 function passa(){const c=cfg();if(st.f==='work'){if(st.r>=c.n)return acaba();fase('desc')}else{if(st.f==='desc')st.r++;fase('work')}}
-function acaba(){st.f='fim';clearInterval(tick);cala();sino(3);setTimeout(()=>fala('Treino feito, bom trabalho'),1600);solta();$('canto').textContent='';const c=cfg();$('info').textContent=`${c.n} rounds, ${Math.round(c.n*c.t/60)||1} min de trabalho`;mostra();gravar({id:'s'+Date.now().toString(36),tipo:'sessao',q:Date.now(),nome:plano?.nome||'Treino livre',min:Math.round(c.n*c.t/6)/10})}
+function acaba(){st.f='fim';clearInterval(tick);som(660,.4,3);fala('Treino feito');solta();$('canto').textContent='';const c=cfg();$('info').textContent=`${c.n} rounds, ${Math.round(c.n*c.t/60)||1} min de trabalho`;mostra();gravar({id:'s'+Date.now().toString(36),tipo:'sessao',q:Date.now(),nome:plano?.nome||'Treino livre',min:Math.round(c.n*c.t/6)/10})}
 function bate(){if(!st||st.pausa||st.f==='fim')return;const r=st.fim-Date.now();if(r<=0)return passa();
- if(st.f==='work'&&!st.av&&r<=1e4&&cfg().t>30){st.av=true;palmas();setTimeout(()=>st?.f==='work'&&fala('Dez segundos'),500)}
- if(st.f!=='work'&&r<=6e3&&!st.an){st.an=true;const n=st.f==='prep'?1:st.r+1,p=plano?.r[n-1][0];fala(p&&VOZ[p]?`Round ${n}, ${p}`:n===cfg().n&&n>1?'Último round':'Round '+n)}
- if(r<=3e3&&Math.ceil(r/1e3)!==st.u){st.u=Math.ceil(r/1e3);som(880,.14)}
- if(st.f==='work'&&Date.now()>=st.pc&&r>5e3){st.pc=Date.now()+ +$('cV').value*1e3;canta()}mostra()}
+ if(st.f==='work'&&!st.av&&r<=1e4&&cfg().t>30){st.av=true;som(1200,.08,3)}if(st.f==='prep'&&r<=3e3&&Math.ceil(r/1e3)!==st.u){st.u=Math.ceil(r/1e3);som(700,.1)}
+ if(st.f==='work'&&Date.now()>=st.pc&&r>5e3){canta();st.pc=Date.now()+ +$('cV').value*1e3}mostra()}
 async function prende(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}function solta(){try{lock?.release()}catch(e){}lock=null}
-$('go').onclick=()=>{if(!st||st.f==='fim'){audio();st={r:1};clearInterval(tick);tick=setInterval(bate,200);prende();fase('prep')}else if(st.pausa){st.fim=Date.now()+st.resto;st.pc=Date.now()+3e3;st.pausa=false;prende();mostra()}else{st.resto=st.fim-Date.now();st.pausa=true;solta();cala();mostra()}};
-$('pula').onclick=()=>{st.pausa=false;passa()};$('para').onclick=()=>{if(st){st=null;clearInterval(tick);solta();cala()}else plano=null;mostra()};
+$('go').onclick=()=>{if(!st||st.f==='fim'){try{ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume()}catch(e){}st={r:1};clearInterval(tick);tick=setInterval(bate,200);prende();fase('prep')}else if(st.pausa){st.fim=Date.now()+st.resto;st.pc=Date.now()+3e3;st.pausa=false;prende();mostra()}else{st.resto=st.fim-Date.now();st.pausa=true;solta();try{speechSynthesis.cancel()}catch(e){}mostra()}};
+$('pula').onclick=()=>{st.pausa=false;passa()};$('para').onclick=()=>{if(st){st=null;clearInterval(tick);solta();try{speechSynthesis.cancel()}catch(e){}}else plano=null;mostra()};
 for(const i of['cR','cT','cD'])$(i).onchange=()=>{if(!st){plano=null;mostra()}else dizer('A mudança aplica-se ao próximo round.')};
 
 // ---- Listas
@@ -201,7 +171,7 @@ function pinta(){
  $('lC').innerHTML=l.map(c=>`<div class="it"><div class="t"><div><small>${esc(DIS[c.d])}, ${c.tipo?'criado por ti':NIV[c.n]}</small>${seq(c.g)}</div><button data-f="${esc(c.id)}" aria-pressed="${fav().includes(c.id)}">${fav().includes(c.id)?'Remover':'Favorito'}</button></div>${c.x?`<p>${esc(c.x)}</p>`:''}${c.tipo?`<button data-x="${esc(c.id)}">Apagar</button>`:''}</div>`).join('')||`<p class="it">${fc==='fav'?'Ainda não tens favoritos. Marca os combos que queres treinar e escolhe “Favoritos” no temporizador.':'Ainda não criaste combos.'}</p>`;
  fil($('fT'),[['todos','Todos'],...Object.entries(DIS),['fisico','Físico']],ft,k=>{ft=k;pinta()});
  $('lT').innerHTML=TR.filter(t=>ft==='todos'||t.d===ft).map(t=>{const m=Math.round((t.r.length*(t.t+t.p)-t.p)/60);return`<div class="it"><div class="t"><div><h3>${t.nome}</h3><small>${DIS[t.d]||'Físico'}, ${NIV[t.n].toLowerCase()}, ${m} min</small></div><button class="hot" data-t="${t.id}">Usar</button></div><p>${t.r.length} rounds de ${fmt(t.t)}, descanso de ${fmt(t.p)}</p><details><summary style="cursor:pointer;padding:8px 0;font-weight:600">Ver rounds</summary><ol>${t.r.map(r=>`<li><strong>${r[0]}.</strong> ${r[1]}</li>`).join('')}</ol></details></div>`}).join('');
- const s=[...docs.values()].filter(x=>x.tipo==='sessao'),sem=s.filter(x=>x.q>Date.now()-6048e5);$('hist').textContent=s.length?`Últimos 7 dias: ${sem.length} ${sem.length===1?'treino':'treinos'}, ${Math.round(sem.reduce((a,x)=>a+x.min,0))} min de rounds`:'Boxe, muay thai e MMA';
+ const s=[...docs.values()].filter(x=>x.tipo==='sessao'),sem=s.filter(x=>x.q>Date.now()-6048e5);$('hist').textContent=s.length?`Últimos 7 dias: ${sem.length} ${sem.length===1?'treino':'treinos'}, ${Math.round(sem.reduce((a,x)=>a+x.min,0))} min de rounds.`:'';
  const an=[...docs.values()].filter(x=>x.tipo==='analise').sort((a,b)=>b.q-a.q).slice(0,8);$('prog').innerHTML=an.length?`<h3 style="margin-top:20px">Análises anteriores</h3>`+an.map(a=>`<div class="cr"><strong>${esc(TEC[a.tec])}</strong><strong>${esc(a.pontos)}/100</strong><small>${new Date(a.q).toLocaleDateString('pt-PT')}</small></div>`).join(''):''}
 $('lC').onclick=e=>{const{f,x}=e.target.dataset;if(f){const a=fav();gravar({id:'favoritos',ids:a.includes(f)?a.filter(i=>i!==f):[...a,f]})}if(x)apagar(x)};
 $('lT').onclick=e=>{const t=TR.find(t=>t.id===e.target.dataset.t);if(!t)return;if(st&&st.f!=='fim')return dizer('Termina primeiro o treino que está a decorrer.');st=null;plano=t;vai('treinar')};
@@ -209,9 +179,9 @@ function pecas(){$('pecas').innerHTML=PC[$('cDis').value].map(g=>`<button data-g
 $('novo').onclick=()=>{$('criar').hidden=!$('criar').hidden;if(DIS[fc])$('cDis').value=fc;pecas()};$('cDis').onchange=pecas;$('cUn').onclick=()=>{novo.pop();pecas()};
 $('pecas').onclick=e=>{const g=e.target.dataset.g;if(g&&novo.length<8){novo.push(g);pecas()}};
 $('cOk').onclick=()=>{if(novo.length<2)return dizer('Junta pelo menos dois golpes.');gravar({id:'m'+Date.now().toString(36),tipo:'combo',d:$('cDis').value,n:1,g:novo});novo=[];$('criar').hidden=true;fc='meus';dizer('Combo guardado.');pinta()};
-function vai(t,h=true){tab=t;for(const s of document.querySelectorAll('section'))s.hidden=s.id!=='s-'+t;$('topo').hidden=t==='inicio';if(h&&location.hash!=='#'+t)location.hash=t;scrollTo(0,0);if(t==='treinar')mostra();if(t==='treinar')vozBaixa();if(t==='analise')setTimeout(()=>carrega().catch(()=>{}),150)}
-$('menu').onclick=e=>{const b=e.target.closest('button');if(b){if(col)dizer('');vai(b.dataset.s)}};$('casa').onclick=()=>{if(col)dizer('');vai('inicio')};
-const rota=()=>{const t=location.hash.slice(1)||'inicio';if($('s-'+t)&&t!==tab)vai(t,false)};addEventListener('hashchange',rota);
+function vai(t,h=true){tab=t;for(const s of document.querySelectorAll('section'))s.hidden=s.id!=='s-'+t;for(const b of document.querySelectorAll('nav button'))b.dataset.s===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(h&&location.hash!=='#'+t)location.hash=t;scrollTo(0,0);if(t==='treinar')mostra();if(t==='analise')setTimeout(()=>carrega().catch(()=>{}),150)}
+document.querySelector("nav").onclick=e=>{if(e.target.dataset.s){if(col)dizer("");vai(e.target.dataset.s)}};
+const rota=()=>{const t=location.hash.slice(1);if($('s-'+t)&&t!==tab)vai(t,false)};addEventListener('hashchange',rota);
 
 // ---- Análise por vídeo
 let modelo=null,cancel=false;const LIG=[[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
@@ -222,21 +192,14 @@ function baixa(){const L=['tf.min.js','https://cdn.jsdelivr.net/npm/@tensorflow/
  pTf??=(window.tf?Promise.resolve():um(L[0]).catch(()=>um(L[1]))).catch(e=>{pTf=null;throw e});
  pTx??=(async()=>{const r=await fetch('modelo.json');if(!r.ok)throw Error('rede');const rd=r.body.getReader(),ps=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ps.push(value);n+=value.length;prgs=Math.min(1,n/6357799)}return new Blob(ps).text()})().catch(e=>{pTx=null;throw Error('rede')});
  return Promise.all([pTf,pTx])}
-// Primeiro tenta num processo à parte; se o browser não deixar, corre na própria página
-let motor=null,espera=new Map,nId=0;
-function trabalhador(){return new Promise((ok,no)=>{let w,z;const mau=e=>{clearTimeout(z);w?.terminate();if(motor===w)motor=null;for(const[,n]of espera.values())n(Error('motor'));espera.clear();no(e)};
- try{w=new Worker('motor.js')}catch(e){return no(e)}z=setTimeout(()=>mau(Error('tempo')),60000);w.onerror=()=>mau(Error('motor'));
- w.onmessage=({data:d})=>{if(d.p)prgs=d.p;else if(d.pronto){clearTimeout(z);motor=w;ok()}else if(d.id==null)mau(Error(d.erro));else{const f=espera.get(d.id);espera.delete(d.id);d.erro?f?.[1](Error(d.erro)):f?.[0](d.r)}};
- const cdn='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';w.postMessage({libs:fora?[new URL('tf.min.js',location.href).href,cdn]:[cdn]})})}
-function carrega(){return pMo??=(async()=>{try{await trabalhador();return modelo=true}catch(e){prgs=0}
- const[,txt]=await baixa(),j=JSON.parse(txt),b=atob(j.b64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
- if(!await tf.setBackend('webgl').catch(()=>false))await tf.setBackend('cpu');await tf.ready();
+function carrega(){return pMo??=(async()=>{const[,txt]=await baixa(),j=JSON.parse(txt),b=atob(j.b64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+ try{await tf.setBackend('webgl');await tf.ready()}catch(e){await tf.setBackend('cpu')}
  modelo=await tf.loadGraphModel(tf.io.fromMemory({modelTopology:j.modelTopology,weightSpecs:j.weightSpecs,weightData:u.buffer}));
- await pose(q,192,192,null);return modelo})().catch(e=>{pMo=null;modelo=null;throw e})}
+ await pose(q,192,192,null);return modelo})().catch(e=>{pMo=null;throw e})} // primeira passagem em vazio: é a mais lenta
 const q=document.createElement('canvas');q.width=q.height=192;const qx=q.getContext('2d',{willReadFrequently:true});
 async function pose(src,W,H,ant){let c=null;if(ant){const v=ant.filter(p=>p[2]>.3);if(v.length>8){const xs=v.map(p=>p[0]),ys=v.map(p=>p[1]),a=Math.min(...xs),b=Math.max(...xs),d=Math.min(...ys),e=Math.max(...ys),l=Math.max(b-a,e-d)*1.45;c=[(a+b)/2-l/2,(d+e)/2-l/2,l]}}
  if(!c){const l=Math.max(W,H);c=[(W-l)/2,(H-l)/2,l]}qx.fillStyle='#000';qx.fillRect(0,0,192,192);const k=192/c[2];qx.drawImage(src,-c[0]*k,-c[1]*k,W*k,H*k);
- let d;if(motor){const img=qx.getImageData(0,0,192,192),id=++nId;d=await new Promise((ok,no)=>{espera.set(id,[ok,no]);motor.postMessage({id,img},[img.data.buffer])})}else{const t=tf.tidy(()=>modelo.execute(tf.cast(tf.expandDims(tf.browser.fromPixels(q)),'int32')));d=await t.data();t.dispose()}const r=[];for(let i=0;i<17;i++)r.push([c[0]+d[i*3+1]*c[2],c[1]+d[i*3]*c[2],d[i*3+2]]);return r}
+ const t=tf.tidy(()=>modelo.execute(tf.cast(tf.expandDims(tf.browser.fromPixels(q)),'int32')));const d=await t.data();t.dispose();const r=[];for(let i=0;i<17;i++)r.push([c[0]+d[i*3+1]*c[2],c[1]+d[i*3]*c[2],d[i*3+2]]);return r}
 function desenha(cv,src,W,H,k){const m=Math.min(1,720/Math.max(W,H));cv.width=W*m;cv.height=H*m;const x=cv.getContext('2d');x.drawImage(src,0,0,cv.width,cv.height);const e=Math.max(3,cv.height/130);x.lineWidth=e;x.lineCap='round';for(const[a,b]of LIG)if(k[a][2]>.3&&k[b][2]>.3){x.strokeStyle=a===5&&b===7||a===7?'#ffd23c':a===6&&b===8||a===8?'#5fb4ff':'#fff';x.beginPath();x.moveTo(k[a][0]*m,k[a][1]*m);x.lineTo(k[b][0]*m,k[b][1]*m);x.stroke()}x.fillStyle='#ff2746';for(const j of[0,9,10])if(k[j][2]>.3){x.beginPath();x.arc(k[j][0]*m,k[j][1]*m,e*1.6,0,7);x.fill()}}
 const seek=(v,t)=>new Promise(ok=>{let f=0;const fim=()=>{if(!f){f=1;clearTimeout(z);v.removeEventListener('seeked',fim);ok()}},z=setTimeout(fim,2500);v.addEventListener('seeked',fim);v.currentTime=t});
 async function analisa(file){const v=$('vid'),url=URL.createObjectURL(file);cancel=false;$('esc').hidden=true;$('corre').hidden=false;$('res').innerHTML='';$('pal').hidden=true;dizer('');
@@ -261,70 +224,57 @@ const TEC={jab:'Jab',direto:'Direto',gancho:'Gancho',pontape:'Pontapé circular'
 function tecs(){const v=$('aT').value,l=TD[$('aD').value];$('aT').innerHTML=l.map(k=>`<option value="${k}">${TEC[k]}</option>`).join('');$('aT').value=l.includes(v)?v:l[0]}
 $('aD').onchange=tecs;tecs();
 // ---- Treino com a câmara (só fora do Claude, numa página https)
-const podeLive=()=>fora&&!!navigator.mediaDevices?.getUserMedia;let lv=null,lado='user',passo=0,O={d:'boxe',modo:'combos',n:1,base:'orto',dur:120,r:3,p:60,prep:10};
-try{const g=JSON.parse(localStorage.getItem('direto'));if(g&&DIS[g.d]&&(g.modo==='combos'||TD[g.d].includes(g.modo)))O={...O,...g,dur:g.dur||120}}catch(e){}
+const podeLive=()=>fora&&!!navigator.mediaDevices?.getUserMedia;let lv=null,lado='user',passo=0,O={d:'boxe',modo:'combos',n:1,base:'orto',dur:120};
+try{const g=JSON.parse(localStorage.getItem('direto'));if(g&&DIS[g.d]&&(g.modo==='combos'||TD[g.d].includes(g.modo)))O={...O,...g}}catch(e){}
 const ops=(k,l,c='')=>`<div class="ops ${c}">${l.map(([v,n,x])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(O[k])===String(v)}">${n}${x?`<small>${x}</small>`:''}</button>`).join('')}</div>`;
 function wiz(p){passo=p;$('wiz').hidden=false;document.body.classList.add('pres');$('wgo').hidden=p<2;$('wv').style.visibility=p?'':'hidden';
  $('wt').textContent=['O que vais treinar?','Como queres treinar?','Últimos detalhes'][p];
  $('wc').innerHTML=p===0?ops('d',[['boxe','Boxe','Mãos, esquivas e jogo de pés'],['muay','Muay Thai','Mãos, pontapés, joelhos e cotovelos'],['mma','MMA','Trocação, sprawl e entradas']]):
  p===1?ops('modo',[['combos','Combos ditos em voz alta','Eu digo, tu bates, eu corrijo no fim de cada um'],...TD[O.d].map(k=>[k,TEC[k],k==='livre'?'Bates à vontade e eu vou corrigindo':k==='guarda'?'Só mãos, base e postura':'Repetes e eu corrijo cada golpe'])]):
- (O.modo==='combos'?`<div><p>Nível</p>${ops('n',[[1,'Iniciante'],[2,'Médio'],[3,'Avançado']],'l')}</div>`:'')+`<div><p>Mão da frente</p>${ops('base',[['orto','Esquerda'],['canh','Direita']],'l')}</div><div><p>Rounds</p>${ops('r',[1,2,3,5,8,12].map(x=>[x,x]),'l s')}</div><div><p>Duração do round</p>${ops('dur',[[60,'1 min'],[120,'2 min'],[180,'3 min']],'l')}</div>${O.r>1?`<div><p>Descanso</p>${ops('p',[[30,'30 s'],[60,'1 min'],[90,'1 min 30']],'l')}</div>`:''}<div><p>Tempo para pousares o telemóvel</p>${ops('prep',[[5,'5 s'],[10,'10 s'],[15,'15 s'],[20,'20 s']],'l s')}</div><p style="font-weight:400">Apoia o telemóvel à altura da anca, a 2 ou 3 metros. Fica em diagonal, com o corpo inteiro na imagem.</p>`;$('wiz').scrollTop=0;$('wpb').hidden=p<2;p===2?antes():larga()}
-// a câmara liga logo neste passo, para já estar pronta ao começar
-let pre=null;
-function antes(){if(pre)return;const P=pre={},c=$('wp'),x=c.getContext('2d');x.clearRect(0,0,320,240);$('wpt').textContent='A ligar a câmara. Autoriza-a se o telemóvel pedir.';
- P.c=camara().then(s=>{if(pre!==P){s.getTracks().forEach(t=>t.stop());return null}P.s=s;$('wpt').textContent='Câmara pronta';const v=$('vid');c.width=320;c.height=Math.round(320*v.videoHeight/v.videoWidth)||240;(function d(){if(pre!==P)return;x.setTransform(lado==='user'?-1:1,0,0,1,lado==='user'?c.width:0,0);x.drawImage(v,0,0,c.width,c.height);requestAnimationFrame(d)})();return s}).catch(e=>{if(pre===P){pre=null;$('wpt').textContent=e.name==='NotAllowedError'?'A câmara está bloqueada. Autoriza-a nas definições do browser para esta página e carrega em Começar.':e.name==='NotFoundError'?'Não encontrei nenhuma câmara neste dispositivo.':'Não consegui ligar a câmara. Fecha outras apps que a usem e carrega em Começar.'}throw e});P.c.catch(()=>{})}
-function larga(){if(pre?.s){pre.s.getTracks().forEach(t=>t.stop());$('vid').srcObject=null}pre=null}
-const wfecha=()=>{larga();$('wiz').hidden=true;document.body.classList.remove('pres')};
-$('wc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;O[k]=['n','dur','r','p','prep'].includes(k)?+v:v;if(k==='d'&&O.modo!=='combos'&&!TD[v].includes(O.modo))O.modo='combos';try{localStorage.setItem('direto',JSON.stringify(O))}catch(x){}const y=$('wiz').scrollTop;wiz(passo<2?passo+1:2);if(k!=='d'&&k!=='modo'){$('wiz').scrollTop=y;document.querySelector(`#wc [data-k="${k}"][data-v="${v}"]`)?.focus()}};
+ (O.modo==='combos'?`<div><p>Nível</p>${ops('n',[[1,'Iniciante'],[2,'Médio'],[3,'Avançado']],'l')}</div>`:'')+`<div><p>Mão da frente</p>${ops('base',[['orto','Esquerda'],['canh','Direita']],'l')}</div><div><p>Tempo</p>${ops('dur',[[60,'1 min'],[120,'2 min'],[180,'3 min'],[0,'Sem limite']],'l')}</div><p style="font-weight:400">Apoia o telemóvel à altura da anca, a 2 ou 3 metros, com o som ligado. Fica em diagonal, com o corpo inteiro na imagem.</p>`;$('wiz').scrollTop=0}
+const wfecha=()=>{$('wiz').hidden=true;document.body.classList.remove('pres')};
+$('wc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;O[k]=k==='n'||k==='dur'?+v:v;if(k==='d'&&O.modo!=='combos'&&!TD[v].includes(O.modo))O.modo='combos';try{localStorage.setItem('direto',JSON.stringify(O))}catch(x){}const y=$('wiz').scrollTop;wiz(passo<2?passo+1:2);if(k!=='d'&&k!=='modo'){$('wiz').scrollTop=y;document.querySelector(`#wc [data-k="${k}"][data-v="${v}"]`)?.focus()}};
 $('wv').onclick=()=>wiz(passo-1);$('wf').onclick=wfecha;$('direto').onclick=()=>{carrega().catch(()=>{});wiz(0)};
 async function camara(){const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:lado,width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}});const v=$('vid');v.srcObject=s;await v.play();return s}
 const dl=(t,c='')=>{$('ld').textContent=t;$('ld').className='big '+c},combo=t=>$('lq').textContent=t;
 const troca=g=>O.base==='canh'?g.replace(/esquerd|direit/g,m=>m==='esquerd'?'direit':'esquerd'):g; // canhoto: combos em espelho
-$('wgo').onclick=async()=>{audio();const jaLigada=pre?.c;pre=null;$('wiz').hidden=true;$('live').hidden=false;document.body.classList.add('pres');$('res').innerHTML='';dizer('');numero('');$('ln').textContent=DIS[O.d];$('lb').textContent='';$('lr').textContent='';dl('A ligar a câmara');$('lc').getContext('2d').clearRect(0,0,9999,9999);
- const co=O.modo==='combos',L=lv={o:{...O},co,tec:co?'livre':O.modo,a:Analise.vivo({tecs:co&&O.d!=='boxe'?['livre','pontape']:[co?'livre':O.modo],base:O.base}),bons:0,n:0,falou:0,r:1};prende();
- try{const s=await(jaLigada||camara());if(lv!==L)return s?.getTracks().forEach(t=>t.stop());L.s=s;ciclo(L)}catch(e){if(lv!==L)return;sai();dizer(e.name==='NotAllowedError'?'Tens de autorizar a câmara nas definições do browser para esta página.':e.name==='NotFoundError'?'Não encontrei nenhuma câmara neste dispositivo.':'Não consegui ligar a câmara. Fecha outras apps que a usem e tenta outra vez.')}};
-const numero=t=>{$('lq').textContent=t;$('lq').className='big n'};
-async function ciclo(L){const v=$('vid'),cv=$('lc'),t0=performance.now(),ag=()=>(performance.now()-t0)/1e3,o=L.o;let ant=null,falha=null,mo=!!modelo,uc=null,ult=0,u=0;if(!mo)carrega().then(()=>mo=true,e=>falha=e);
- const l=todos().filter(c=>c.d===o.d&&(c.n||1)<=o.n),nr=()=>L.r===o.r&&o.r>1?'Último round':'Round '+L.r;
- const fase=(f,t)=>{L.f=f;L.ini=t;L.fim=t+(f==='prep'?o.prep:f==='work'?o.dur:o.p);L.av=L.an=false;L.cb=null;L.prox=t+1.4;u=0;ult=t;combo('');$('lq').className='big';dl('');
-  if(f==='prep'){dl('Pousa o telemóvel');fala('Prepara-te',1)}else if(f==='work'){cala();sino(1);if(!L.co)dl(TEC[L.tec])}else{cala();sino(3);dl(`${L.n} ${L.n===1?'golpe':'golpes'}, ${L.n?Math.round(L.bons/L.n*100):0}% bons`);setTimeout(()=>lv===L&&L.f==='desc'&&fala('Descansa',1),1500)}};
- fase('prep',0);
+$('wgo').onclick=async()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume()}catch(e){}fala('Vamos treinar '+DIS[O.d],1);
+ wfecha();$('live').hidden=false;document.body.classList.add('pres');$('res').innerHTML='';dizer('');combo('');$('ln').textContent=DIS[O.d];$('lb').textContent='';$('lr').textContent=O.dur?fmt(O.dur):'';dl('A ligar a câmara');$('lc').getContext('2d').clearRect(0,0,9999,9999);
+ const co=O.modo==='combos',L=lv={o:{...O},co,tec:co?'livre':O.modo,a:Analise.vivo({tecs:co&&O.d!=='boxe'?['livre','pontape']:[co?'livre':O.modo],base:O.base}),bons:0,n:0,falou:0,prox:0};prende();
+ try{const s=await camara();if(lv!==L)return s.getTracks().forEach(t=>t.stop());L.s=s;ciclo(L)}catch(e){if(lv!==L)return;sai();dizer(e.name==='NotAllowedError'?'Tens de autorizar a câmara nas definições do browser para esta página.':e.name==='NotFoundError'?'Não encontrei nenhuma câmara neste dispositivo.':'Não consegui ligar a câmara. Fecha outras apps que a usem e tenta outra vez.')}};
+async function ciclo(L){const v=$('vid'),t0=performance.now();let ant=null,pronto=0,ult=0,falha=null,mo=!!modelo;if(!mo)carrega().then(()=>mo=true,e=>falha=e);
+ const l=todos().filter(c=>c.d===L.o.d&&(c.n||1)<=L.o.n);let uc=null;
  while(lv===L){if(document.hidden||L.troca||v.readyState<2||!v.videoWidth){await new Promise(r=>setTimeout(r,80));continue}
-  const W=v.videoWidth,H=v.videoHeight;cv.style.transform=lado==='user'?'scaleX(-1)':'';
+  const W=v.videoWidth,H=v.videoHeight,cv=$('lc');cv.style.transform=lado==='user'?'scaleX(-1)':'';
   if(falha){sai();return dizer('Não consegui descarregar o analisador. Verifica a ligação e tenta outra vez.')}
-  let k=VAZIO;if(mo&&L.f!=='desc')try{k=await pose(v,W,H,ant)}catch(e){console.error(e);sai();return dizer('A análise falhou neste dispositivo. Recarrega a página e tenta outra vez.')}else await new Promise(r=>requestAnimationFrame(r));
-  if(lv!==L)return;const t=ag();ant=k.reduce((s,p)=>s+p[2],0)/17>.3?k:null;desenha(cv,v,W,H,k);
-  const pes=k[15][2]>.3&&k[16][2]>.3,corpo=ant&&k[5][2]>.3&&k[6][2]>.3&&(k[11][2]>.3||k[12][2]>.3),rest=L.fim-t,sg=Math.max(0,Math.ceil(rest));
-  if(rest<=3&&sg>0&&sg!==u){u=sg;som(880,.14)}
-  if(L.f!=='work'){ // contagem inicial e descanso
-   if(sg>0)numero(sg);$('lr').textContent=L.f==='desc'?'Descanso':'';$('lb').textContent=L.f==='desc'?`${L.r} de ${o.r}`:'';$('ln').textContent=L.f==='desc'?'':DIS[o.d];
-   if(L.f==='prep'&&mo&&rest<o.prep-2.5){dl(corpo&&pes?'Fica em guarda':corpo?'Afasta-te, não vejo os pés':'Põe-te em frente à câmara',corpo&&pes?'b':'');if(!corpo&&!L.dito&&rest>3.5){L.dito=1;fala('Põe-te em frente à câmara',1)}}
-   if(rest<=5.2&&!L.an&&rest>3){L.an=true;const n=L.f==='desc'?L.r+1:1;fala(n===o.r&&n>1?'Último round':'Round '+n,1)}
-   if(corpo)L.a.junta({t,k});
-   if(rest<=0){if(!mo){numero('');combo(prgs<1?`A preparar a análise, ${Math.round(prgs*100)}%`:'A preparar a análise');$('lq').className='big';continue}if(L.f==='desc')L.r++;fase('work',t)}continue}
-  $('lr').textContent=fmt(sg);if(rest<=0){if(L.r>=o.r){cala();sino(3);setTimeout(()=>fala('Treino feito, bom trabalho',1),1600);return vivoFim(true)}fase('desc',t);continue}
-  if(rest<=10&&!L.av){L.av=true;palmas()}
-  if(!L.n)$('ln').textContent=o.r>1?`Round ${L.r} de ${o.r}`:DIS[o.d];
-  if((!corpo||!pes)&&t-ult>3){ult=t;dl(corpo?'Afasta-te, não vejo os pés':'Põe-te em frente à câmara');if(t-L.falou>7){L.falou=t;if(!L.cb)fala(corpo?'Afasta-te, não vejo os pés':'Põe-te em frente à câmara',1)}}
-  for(const d of corpo?L.a.junta({t,k}):[]){if(!d.visto||d.t<L.ini)continue;L.n++;if(d.bom)L.bons++;$('ln').textContent=(o.r>1?`R${L.r}, `:'')+(L.tec==='guarda'?'guarda':`${L.n} ${L.n===1?'golpe':'golpes'}`);$('lb').textContent=Math.round(L.bons/L.n*100)+'% bons';ult=t;
-   if(L.co){if(L.cb)L.cb.d.push(d);continue}const tx=d.bom?elogio():d.dica;dl(tx,d.bom?'b':'m');if(t-L.falou>(L.tec==='guarda'?4:1.5)&&(!d.bom||L.tec!=='guarda')){L.falou=t;fala(tx,1)}}
-  if(L.co){if(!L.cb&&t>=L.prox&&l.length&&rest>5){let c;do c=l[Math.random()*l.length|0];while(l.length>1&&c.id===uc);uc=c.id;const g=c.g.map(troca);combo(g.join(', '));dl('');const dz=fala(g.join(', '),1);L.cb={d:[],fim:t+Math.max(dz,1)+1.5+g.length*[0,.8,.6,.45][o.n]}}
-   else if(L.cb&&t>=L.cb.fim){const d=L.cb.d,m={};for(const x of d)if(!x.bom)m[x.dica]=(m[x.dica]||0)+1;const p=Object.entries(m).sort((a,b)=>b[1]-a[1])[0],bom=d.length&&d.filter(x=>x.bom).length>=d.length/2,tx=!d.length?'Não vi os golpes':bom?um('Bom combo',elogio()):p[0];dl(tx,!d.length?'':bom?'b':'m');fala(tx,1);combo('');L.cb=null;L.prox=t+1.9}}
-  await new Promise(r=>requestAnimationFrame(r))}}
+  if(!mo){desenha(cv,v,W,H,VAZIO);dl('Põe-te em posição');combo(prgs<1?`A preparar a análise, ${Math.round(prgs*100)}%`:'A preparar a análise');await new Promise(r=>requestAnimationFrame(r));continue}
+  const t=(performance.now()-t0)/1e3;let k;try{k=await pose(v,W,H,ant)}catch(e){console.error(e);sai();return dizer('A análise falhou neste dispositivo. Recarrega a página e tenta outra vez.')}if(lv!==L)return;
+  ant=k.reduce((s,p)=>s+p[2],0)/17>.3?k:null;desenha(cv,v,W,H,k);
+  const pes=k[15][2]>.3&&k[16][2]>.3,corpo=ant&&k[5][2]>.3&&k[6][2]>.3&&(k[11][2]>.3||k[12][2]>.3);
+  if(!L.vai){combo('');if(!corpo||!pes){pronto=0;dl(corpo?'Afasta-te, não vejo os pés':'Põe-te em frente à câmara');if(t-L.falou>5){L.falou=t;fala(corpo?'Afasta-te, não vejo os pés':'Põe-te em frente à câmara',1)}}
+   else if(!pronto){pronto=t;dl('Fica em guarda');fala('Fica em guarda',1)}else if(t-pronto>2.4){L.vai=1;L.ini=t;L.prox=t+1.2;ult=t;dl('');som(880,.5);if(!L.co){dl('Força','b');fala('Força',1)}}}
+  const novos=corpo?L.a.junta({t,k}):[];
+  if(L.vai){const rest=L.o.dur?L.o.dur-(t-L.ini):Infinity;if(L.o.dur)$('lr').textContent=fmt(Math.max(0,Math.ceil(rest)));if(rest<=0){som(660,.4,3);fala('Tempo. Bom trabalho',1);return vivoFim(true)}if(rest<=10&&!L.av&&L.o.dur){L.av=1;som(1200,.08,3)}
+   if(!corpo&&t-ult>2.5){ult=t;dl('Não te vejo bem')}
+   for(const d of novos){if(!d.visto||d.t<L.ini)continue;L.n++;if(d.bom)L.bons++;$('ln').textContent=L.tec==='guarda'?'Guarda':`${L.n} ${L.n===1?'golpe':'golpes'}`;$('lb').textContent=Math.round(L.bons/L.n*100)+'% bons';ult=t;
+    if(L.co){if(L.cb)L.cb.d.push(d);continue}dl(d.dica,d.bom?'b':'m');if(t-L.falou>(L.tec==='guarda'?4:1.4)&&(!d.bom||L.tec!=='guarda')){L.falou=t;fala(d.dica,1)}}
+   if(L.co){if(!L.cb&&t>=L.prox&&l.length&&rest>5){let c;do c=l[Math.random()*l.length|0];while(l.length>1&&c.id===uc);uc=c.id;const g=c.g.map(troca);combo(g.join(', '));dl('');fala(g.join(', '),1);L.cb={d:[],fim:t+2.1+g.length*[0,1.25,1.05,.85][L.o.n]}}
+    else if(L.cb&&t>=L.cb.fim){const d=L.cb.d,m={};for(const x of d)if(!x.bom)m[x.dica]=(m[x.dica]||0)+1;const p=Object.entries(m).sort((a,b)=>b[1]-a[1])[0],bom=d.length&&d.filter(x=>x.bom).length>=d.length/2,tx=!d.length?'Não vi os golpes':bom?['Bom combo','Isso mesmo','Muito bem'][Math.random()*3|0]:p[0];dl(tx,!d.length?'':bom?'b':'m');fala(tx,1);combo('');L.cb=null;L.prox=t+2}}}
+  await tf.nextFrame()}}
 const VAZIO=Array.from({length:17},()=>[0,0,0]);
 function sai(){const L=lv;lv=null;L?.s?.getTracks().forEach(t=>t.stop());$('vid').srcObject=null;$('live').hidden=true;document.body.classList.remove('pres');solta()}
-function vivoFim(tempo){const L=lv;if(!L)return;sai();if(tempo!==true)cala();if(L.f==='prep')return;
+function vivoFim(tempo){const L=lv;if(!L)return;sai();if(tempo!==true)try{speechSynthesis.cancel()}catch(e){}if(!L.vai)return;
  const r=L.a.fim();if(r.erro)$('res').innerHTML=`<p class="it"><strong>${esc(r.erro)}</strong></p>`;else{for(const c of r.crit)c.frame=null;resultado(r,[],null,0,0,L.tec,false)}$('res').scrollIntoView({block:'start'})}
 $('lf').onclick=vivoFim;$('lt').onclick=async()=>{const L=lv;if(!L||!L.s||L.troca)return;L.troca=1;L.s.getTracks().forEach(t=>t.stop());lado=lado==='user'?'environment':'user';try{L.s=await camara()}catch(e){lado=lado==='user'?'environment':'user';try{L.s=await camara()}catch(x){L.troca=0;return vivoFim()}}L.troca=0;if(lv!==L)L.s.getTracks().forEach(t=>t.stop())};
 {const p=podeLive();$('direto').hidden=$('ouv').hidden=!p;$('soVideo').hidden=p}
-if(fora&&isSecureContext){navigator.serviceWorker?.register('sw.js').catch(()=>{});addEventListener('load',()=>setTimeout(()=>{vozBaixa();carrega().catch(()=>{})},900))}
+if(fora&&isSecureContext){navigator.serviceWorker?.register('sw.js').catch(()=>{});addEventListener('load',()=>setTimeout(()=>baixa().catch(()=>{}),1500))}
 
 // ---- Dados privados de cada pessoa
 async function liga(){const mau=()=>{col=null;dizer('Não consegui aceder aos teus dados guardados. O que fizeres agora só fica até fechares a página.')};if(!window.claude?.use){try{docs=new Map(JSON.parse(localStorage.getItem('docs')||'[]'));local=true;pinta()}catch(e){mau()}return}
  try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=user&&await user.id();if(!db||!id)return mau();col=db.collection('data/users/'+id);col.onSnapshot(s=>{docs=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));pinta()},mau)}catch(e){mau()}}
-const CF=['cR','cT','cD','cM','cV','cN','cZ','aD','aT','aB'],le=()=>Object.fromEntries(CF.map(i=>[i,$(i).value])),poe=c=>{for(const i of CF)if(c?.[i]!=null){$(i).value=c[i];if(i==='aD')tecs();if($(i).selectedIndex<0)$(i).selectedIndex=0}};
+const CF=['cR','cT','cD','cM','cV','cN','aD','aT','aB'],le=()=>Object.fromEntries(CF.map(i=>[i,$(i).value])),poe=c=>{for(const i of CF)if(c?.[i]!=null){$(i).value=c[i];if(i==='aD')tecs();if($(i).selectedIndex<0)$(i).selectedIndex=0}};
 document.addEventListener('change',()=>{try{localStorage.setItem('cfg',JSON.stringify(le()))}catch(e){}});
-const start=d=>{try{poe(JSON.parse(localStorage.getItem('cfg')))}catch(e){}if(d?.c){poe(d.c);novo=d.novo||[];plano=TR.find(t=>t.id===d.p)||null}pinta();vai(d?.tab||'inicio',false);rota();liga()};
+const start=d=>{try{poe(JSON.parse(localStorage.getItem('cfg')))}catch(e){}if(d?.c){poe(d.c);novo=d.novo||[];plano=TR.find(t=>t.id===d.p)||null}pinta();vai(d?.tab||'treinar',false);rota();liga()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({c:le(),novo,p:plano?.id,tab}));h?.ready?h.ready(start):start(h?.data);
 }
 </script></body></html>
